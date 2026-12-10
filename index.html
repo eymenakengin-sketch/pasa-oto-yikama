@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!-- <!DOCTYPE html>: Tarayıcıya bu sayfanın modern HTML5 standardında olduğunu söyler -->
+<html lang="tr">
+<head>
+  <!-- <head>: Sayfa başlığı, Türkçe karakter ayarı ve CSS bağlantıları burada yer alır (ekranda görünmez) -->
+  <meta charset="UTF-8" />
+  <!-- viewport: Telefon ve tablet ekranlarında sayfanın taşmadan düzgün görünmesini sağlar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paşa Oto Yıkama &amp; Otopark — Cizre 7/24 Oto Yıkama ve Güvenli Otopark</title>
+
+  <!-- Google SEO ve paylaşım önizleme etiketleri -->
+  <meta name="description" content="Cizre Paşa Oto Yıkama &amp; Otopark: 7/24 güvenli otopark, köpüklü iç-dış araç yıkama, detaylı bakım ve cila uygulaması. Hızlı WhatsApp randevu ve yol tarifi." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pasaotoyikama.netlify.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Paşa Oto Yıkama &amp; Otopark — Cizre 7/24 Oto Yıkama ve Güvenli Otopark" />
+  <meta property="og:description" content="Cizre Paşa Oto Yıkama &amp; Otopark: 7/24 güvenli otopark, köpüklü iç-dış araç yıkama, detaylı bakım ve cila uygulaması." />
+  <meta property="og:url" content="https://pasaotoyikama.netlify.app/" />
+  <meta property="og:image" content="https://pasaotoyikama.netlify.app/pasa-bg.jpg" />
+
+  <!-- Google'ın işletme bilgilerini daha kolay anlaması için yapılandırılmış veri (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoWash",
+    "name": "Paşa Oto Yıkama & Otopark",
+    "url": "https://pasaotoyikama.netlify.app/",
+    "image": "https://pasaotoyikama.netlify.app/pasa-bg.jpg",
+    "telephone": "+905464272371",
+    "sameAs": [
+      "https://www.instagram.com/pasa_otoyikama73/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Caferi Sadık (Cudi Mah.), Rengin Sk. No:1 — Merkez TOKİ Arkası",
+      "addressLocality": "Cizre",
+      "addressRegion": "Şırnak",
+      "postalCode": "73200",
+      "addressCountry": "TR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 37.322858,
+      "longitude": 42.1830344
+    },
+    "openingHours": "Mo-Su 00:00-23:59"
+  }
+  </script>
+
+  <!-- Tasarım dosyasını (CSS) sayfaya bağlıyoruz -->
+  <link rel="stylesheet" href="./style.css" />
+  <!-- JavaScript dosyasını bağlıyoruz. "defer" sayesinde HTML yüklendikten sonra çalışır -->
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- <body>: Kullanıcının ekranda gördüğü tüm içerik bu etiketin içine yazılır -->
+
+  <!-- <header>: Sayfanın en üstündeki menü ve marka alanı -->
+  <!-- Not: "class" birden fazla yerde kullanılabilen stil adıdır; "id" ise sayfada tek bir elemana verilir -->
+  <header class="ust-bar">
+    <div class="kapsayici nav-icerik">
+      <!-- <a>: Başka bir sayfaya veya sayfa içi bölüme (#id) giden tıklanabilir link -->
+      <a href="#ana-sayfa" class="marka">
+        <span>Paşa Oto Yıkama &amp; Otopark</span>
+      </a>
+
+      <!-- Mobil cihazlarda menüyü açıp kapatacak buton (app.js tarafından id="menu-btn" ile yakalanır) -->
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+        ☰
+      </button>
+
+      <!-- <nav>: Ana gezinme menüsü -->
+      <nav id="nav-linkler" class="nav-linkler" aria-label="Ana menü">
+        <a href="#ana-sayfa">Ana Sayfa</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#paketler">Paketler</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="https://www.instagram.com/pasa_otoyikama73/" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <!-- .ara-link sınıfına sahip linklerin telefon numarasını app.js otomatik doldurur -->
+        <a href="tel:+905464272371" class="btn btn-ana ara-link">Hemen Ara</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main>: Sayfanın asıl ana içeriğini kapsayan semantik etiket -->
+  <main>
+
+    <!-- <section>: Sayfayı mantıksal bölümlere ayırır. id="ana-sayfa" menü linkiyle buraya kaydırır -->
+    <section id="ana-sayfa" class="hero">
+      <div class="kapsayici hero-icerik">
+        <span class="rozet">Cizre, Şırnak — 7/24 Hizmet</span>
+
+        <!-- <h1>: Sayfanın en önemli ana başlığı (SEO ve okuyucu için her sayfada bir tane olması iyidir) -->
+        <h1>Paşa Oto Yıkama &amp; Otopark</h1>
+
+        <!-- <p>: Normal metin paragrafı -->
+        <p class="hero-aciklama">
+          Aracınız bizim için değerlidir. Köpüklü derin temizlik, detaylı bakım, cila uygulaması ve 7/24 güvenli otopark hizmetiyle Cizre'de yanınızdayız.
+        </p>
+
+        <div class="hero-butonlar">
+          <a href="#" class="btn btn-whatsapp whatsapp-genel" target="_blank" rel="noopener noreferrer">
+            💬 WhatsApp'tan Randevu Al
+          </a>
+          <a href="tel:+905464272371" class="btn btn-ikincil ara-link">
+            📞 Hemen Ara
+          </a>
+          <a href="https://www.instagram.com/pasa_otoyikama73/" class="btn btn-ikincil instagram-link" target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        </div>
+
+        <!-- <ul> ve <li>: Sırasız liste ve liste elemanları (güven rozetleri için kullandık) -->
+        <ul class="guven-listesi">
+          <li>7/24 Açık Hizmet</li>
+          <li>Google'da 4,7 Puan (14 Yorum)</li>
+          <li>Profesyonel Ekip &amp; Kaliteli Ürünler</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HİZMETLER BÖLÜMÜ -->
+    <!-- bolum-resimli + bg-*: Bölümün tamamının arkasına yarı saydam fotoğraf koyar (stili style.css'te) -->
+    <section id="hizmetler" class="bolum bolum-resimli bg-hizmetler">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <!-- <h2>: Bölüm alt başlığı -->
+          <h2>Hizmetlerimiz</h2>
+          <p>Kalite, hız ve özenle aracınız için kapsamlı yıkama ve park çözümleri</p>
+        </div>
+
+        <div class="hizmet-grid">
+          <!-- <article>: Kendi başına anlamlı bir içerik kartını temsil eder -->
+          <article class="kart hizmet-karti">
+            <div class="kart-ikon" aria-hidden="true">01</div>
+            <h3>Detaylı İç-Dış Temizlik</h3>
+            <p>Fırçasız köpüklü dış yıkama, detaylı iç süpürme, torpido ve cam temizliği.</p>
+          </article>
+
+          <article class="kart hizmet-karti">
+            <div class="kart-ikon" aria-hidden="true">02</div>
+            <h3>Köpükle Derinlemesine Yıkama</h3>
+            <p>Boyaya zarar vermeyen kaliteli temizlik ürünleriyle özenli yıkama.</p>
+          </article>
+
+          <article class="kart hizmet-karti">
+            <div class="kart-ikon" aria-hidden="true">03</div>
+            <h3>Jant, Lastik &amp; Cila Uygulaması</h3>
+            <p>Jant ve lastik parlatma, araç cila uygulaması ile ilk günkü parlak görünüm.</p>
+          </article>
+
+          <article class="kart hizmet-karti">
+            <div class="kart-ikon" aria-hidden="true">04</div>
+            <h3>7/24 Güvenli Otopark</h3>
+            <p>Cizre'de TOKİ arkasında, haftanın her günü 24 saat kesintisiz güvenli otopark imkanı.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAKETLER VE BİLGİ BÖLÜMÜ -->
+    <section id="paketler" class="bolum bolum-resimli bg-paketler">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <h2>Hizmet Paketleri</h2>
+          <p>İhtiyacınıza uygun hizmeti seçip tek tıkla WhatsApp üzerinden fiyat ve randevu alın.</p>
+        </div>
+
+        <div class="paket-grid">
+          <!-- Paket 1 -->
+          <article class="kart paket-karti">
+            <h3>Standart İç-Dış Yıkama</h3>
+            <div class="fiyat">Makul Fiyat — Bilgi Alın</div>
+            <ul class="paket-ozellikler">
+              <li>Köpüklü ve fırçasız dış yıkama</li>
+              <li>İç paspas ve taban halısı süpürme</li>
+              <li>Jant ve lastik parlatma</li>
+              <li>Torpido ve cam temizliği</li>
+            </ul>
+            <!-- data-paket="..." özel bir HTML veri özelliğidir (data-*). app.js buradaki paket adını okuyup WhatsApp mesajına ekler -->
+            <button type="button" class="btn btn-ana paket-randevu-btn" data-paket="Standart İç-Dış Yıkama">
+              💬 WhatsApp'tan Randevu Al
+            </button>
+          </article>
+
+          <!-- Paket 2 (Öne çıkarılan paket: hem .paket-karti hem .populer sınıfı taşır) -->
+          <article class="kart paket-karti populer">
+            <span class="populer-etiket">En Çok Tercih Edilen</span>
+            <h3>Detaylı Bakım &amp; Cila</h3>
+            <div class="fiyat">Fiyat İçin Yazın</div>
+            <ul class="paket-ozellikler">
+              <li>Standart iç-dış yıkama kapsamı</li>
+              <li>Araç cila ve parlaklık koruması</li>
+              <li>Köpükle derinlemesine kaporta bakımı</li>
+              <li>Detaylı iç aksam temizliği</li>
+            </ul>
+            <button type="button" class="btn btn-whatsapp paket-randevu-btn" data-paket="Detaylı Bakım &amp; Cila">
+              💬 WhatsApp'tan Randevu Al
+            </button>
+          </article>
+
+          <!-- Paket 3 -->
+          <article class="kart paket-karti">
+            <h3>7/24 Otopark &amp; VIP Bakım</h3>
+            <div class="fiyat">Günlük / Aylık Seçenekler</div>
+            <ul class="paket-ozellikler">
+              <li>7/24 kesintisiz güvenli otopark alanı</li>
+              <li>TOKİ arkasında, kolay ulaşım</li>
+              <li>Park sonrası temizlik ve bakım imkanı</li>
+              <li>Hızlı teslimat ve müşteri odaklı ilgi</li>
+            </ul>
+            <button type="button" class="btn btn-ana paket-randevu-btn" data-paket="7/24 Otopark &amp; VIP Bakım">
+              💬 WhatsApp'tan Randevu Al
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÜŞTERİ YORUMLARI BÖLÜMÜ (Google Maps gerçek değerlendirmeleri) -->
+    <section id="yorumlar" class="bolum bolum-resimli bg-yorumlar">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <h2>Müşteri Yorumları</h2>
+          <p>Google Maps üzerinde 4,7 / 5 ortalama puan (14 değerlendirme)</p>
+        </div>
+
+        <div class="yorum-grid">
+          <article class="kart yorum-karti">
+            <div class="yorum-ust">
+              <span class="yorum-yazar">Güneş İlgen</span>
+              <span class="yorum-puan">5 / 5</span>
+            </div>
+            <p class="yorum-tarih">4 hafta önce — Google Yorumu</p>
+            <p class="yorum-metin">"Hizmet çok iyiydi, fiyat çok makuldü. Kaliteli hizmetiniz için teşekkür ederim."</p>
+          </article>
+
+          <article class="kart yorum-karti">
+            <div class="yorum-ust">
+              <span class="yorum-yazar">Veysi Sönmez</span>
+              <span class="yorum-puan">5 / 5</span>
+            </div>
+            <p class="yorum-tarih">6 ay önce — Google Yorumu</p>
+            <p class="yorum-metin">"Hizmetten çok memnun kaldım, teşekkür ederim. Bol kazançlar diliyorum Paşa Oto Yıkamaya."</p>
+          </article>
+
+          <article class="kart yorum-karti">
+            <div class="yorum-ust">
+              <span class="yorum-yazar">Mehmet Ydk</span>
+              <span class="yorum-puan">5 / 5</span>
+            </div>
+            <p class="yorum-tarih">6 ay önce — Google Yorumu</p>
+            <p class="yorum-metin">"Çok titiz ve muhteşem idi."</p>
+          </article>
+
+          <article class="kart yorum-karti">
+            <div class="yorum-ust">
+              <span class="yorum-yazar">Zone G</span>
+              <span class="yorum-puan">5 / 5</span>
+            </div>
+            <p class="yorum-tarih">6 ay önce — Google Yorumu</p>
+            <p class="yorum-metin">"İlgi gösterdiğiniz için teşekkür ederiz."</p>
+          </article>
+        </div>
+
+        <div class="yorumlar-alt">
+          <a id="yorumlar-harita-link" href="https://maps.google.com" class="btn btn-ikincil" target="_blank" rel="noopener noreferrer">
+            Google'daki Tüm Yorumları Gör
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM VE HIZLI MESAJ BÖLÜMÜ -->
+    <section id="iletisim" class="bolum bolum-koyu">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <h2>İletişim ve Konum</h2>
+          <p>Yol tarifi alabilir, doğrudan arayabilir veya hızlıca mesaj gönderebilirsiniz.</p>
+        </div>
+
+        <div class="iletisim-grid">
+          <div class="kart iletisim-bilgi">
+            <h3>Paşa Oto Yıkama &amp; Otopark</h3>
+
+            <div class="bilgi-satiri">
+              <strong>Çalışma Saatleri</strong>
+              <span>7/24 Açık (Haftanın Her Günü)</span>
+            </div>
+
+            <div class="bilgi-satiri">
+              <strong>Telefon</strong>
+              <a href="tel:+905464272371" class="ara-link">0546 427 23 71</a>
+            </div>
+
+            <div class="bilgi-satiri">
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/pasa_otoyikama73/" class="instagram-link" target="_blank" rel="noopener noreferrer">@pasa_otoyikama73</a>
+            </div>
+
+            <div class="bilgi-satiri">
+              <strong>Adres</strong>
+              <span>Caferi Sadık (Cudi Mah.), Rengin Sk. No:1 — Merkez TOKİ Arkası, 73200 Cizre / Şırnak</span>
+            </div>
+
+            <div class="aksiyon-butonlar iletisim-butonlar">
+              <!-- id="harita-link": app.js içindeki yolTarifiLinki adresini buraya yazar -->
+              <a id="harita-link" href="https://maps.google.com" class="btn btn-ana" target="_blank" rel="noopener noreferrer">
+                Yol Tarifi Al
+              </a>
+              <a href="tel:+905464272371" class="btn btn-ikincil ara-link">
+                📞 Hemen Ara
+              </a>
+              <a href="https://www.instagram.com/pasa_otoyikama73/" class="btn btn-ikincil instagram-link" target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="kart iletisim-aksiyon">
+            <h3>Hızlı Mesaj Gönder</h3>
+            <p>Mesajınızı yazın, doğrudan WhatsApp üzerinden Paşa Oto Yıkama &amp; Otopark hattına gönderelim.</p>
+
+            <!-- <form>: Kullanıcıdan bilgi alıp app.js üzerinden WhatsApp'a aktaran etkileşimli form -->
+            <form id="mesaj-formu" class="mesaj-formu">
+              <input id="musteri-ad" type="text" placeholder="Adınız (isteğe bağlı)" aria-label="Adınız" />
+              <textarea id="musteri-mesaj" rows="3" placeholder="Örn: Bugün saat 16:00 için iç-dış yıkama ve fiyat bilgisi almak istiyorum." aria-label="Mesajınız" required></textarea>
+              <button type="submit" class="btn btn-whatsapp">
+                💬 WhatsApp ile Mesaj Gönder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- <footer>: Sayfanın en alt bilgisi ve telif hakkı alanı -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-icerik">
+      <p>&copy; <span id="yil">2026</span> Paşa Oto Yıkama &amp; Otopark — Cizre, Şırnak.</p>
+      <p class="tasarim-imza">Tasarım: Eymen Akengin</p>
+    </div>
+  </footer>
+
+  <!-- Sadece telefon ekranlarında altta sabit duran hızlı arama ve WhatsApp çubuğu -->
+  <div class="mobil-alt-bar" aria-label="Hızlı iletişim">
+    <a href="tel:+905464272371" class="btn btn-ana ara-link">📞 Ara</a>
+    <a href="#" class="btn btn-whatsapp whatsapp-genel" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+  </div>
+
+</body>
+</html>
