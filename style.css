@@ -1,0 +1,679 @@
+/* ==========================================================================
+   CSS DEĞİŞKENLERİ (:root)
+   RENK AYARLARI: Müşteriye göre sadece bu 2-3 rengi değiştirmen yeterli.
+   --isim şeklinde tanımladığımız değişkenleri aşağıda var(--isim) ile kullanırız.
+   ========================================================================== */
+:root {
+  --ana-renk: #d4af37;
+  --ana-renk-koyu: #b59128;
+  --vurgu-renk: #22c55e;
+  --arka-plan: #0a0c10;
+  --kart-arka-plan: #14171f;
+  --kenarlik: #282c37;
+  --yazi-rengi: #f8fafc;
+  --ikincil-yazi: #a1a8b8;
+}
+
+/* Temel sıfırlama: Tüm elemanların genişlik hesabını kolaylaştırır */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menü linklerine tıklayınca sayfa yumuşak kayar */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--yazi-rengi);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Sayfa içeriğini ortalayan ve maksimum genişlik veren yardımcı sınıf */
+.kapsayici {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   ÜST MENÜ (FLEXBOX KULLANIMI)
+   Flexbox: Elemanları yatayda yan yana veya dikeyde alt alta hizalamak için kullanılır.
+   ========================================================================== */
+.ust-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(10, 12, 16, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.nav-icerik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 16px;
+}
+
+.marka {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.nav-linkler {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-linkler a:not(.btn) {
+  color: var(--ikincil-yazi);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-linkler a:not(.btn):hover {
+  color: var(--yazi-rengi);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: var(--yazi-rengi);
+  border: 1px solid var(--kenarlik);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BUTONLAR
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-ana {
+  background-color: var(--ana-renk);
+  color: #0a0c10;
+}
+
+.btn-ana:hover {
+  background-color: var(--ana-renk-koyu);
+  color: #0a0c10;
+}
+
+.btn-whatsapp {
+  background-color: var(--vurgu-renk);
+  color: #052e16;
+}
+
+.btn-whatsapp:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.btn-ikincil {
+  background-color: transparent;
+  color: var(--yazi-rengi);
+  border: 1px solid var(--kenarlik);
+}
+
+.btn-ikincil:hover {
+  border-color: var(--ana-renk);
+}
+
+/* ==========================================================================
+   INSTAGRAM GEÇİŞ EFEKTİ
+   CSS gradient'ler doğrudan animasyonla değişemediği için, degrade arka planı
+   ::before sahte elemanına koyup opacity (saydamlık) üzerinden yumuşak geçiş
+   yapıyoruz. Masaüstünde üzerine gelince Instagram rengine döner; mobilde sabit kalır.
+   ========================================================================== */
+.btn.instagram-link,
+header .nav-linkler a.instagram-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--yazi-rengi);
+  background-color: rgba(20, 23, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease, border-color 0.45s ease, box-shadow 0.45s ease, color 0.3s ease;
+}
+
+header .nav-linkler a.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.btn.instagram-link::before,
+header .nav-linkler a.instagram-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.btn.instagram-link:hover,
+.btn.instagram-link:focus-visible,
+header .nav-linkler a.instagram-link:hover,
+header .nav-linkler a.instagram-link:focus-visible {
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(220, 39, 67, 0.35);
+}
+
+header .nav-linkler a.instagram-link:hover {
+  transform: translateY(-2px);
+}
+
+.btn.instagram-link:hover::before,
+.btn.instagram-link:focus-visible::before,
+header .nav-linkler a.instagram-link:hover::before,
+header .nav-linkler a.instagram-link:focus-visible::before {
+  opacity: 1;
+}
+
+.bilgi-satiri a.instagram-link:hover {
+  color: #e1306c;
+}
+
+/* ==========================================================================
+   HERO (KARŞILAMA ALANI)
+   ========================================================================== */
+.hero {
+  padding: 96px 0 76px;
+  text-align: center;
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 16, 0.84) 0%, rgba(10, 12, 16, 0.68) 48%, rgba(10, 12, 16, 0.94) 100%),
+    url("./pasa-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-icerik {
+  max-width: 780px;
+}
+
+.rozet {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--ana-renk);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-aciklama {
+  color: var(--ikincil-yazi);
+  font-size: 1.08rem;
+  margin-bottom: 28px;
+}
+
+.hero-butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.guven-listesi {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  color: var(--ikincil-yazi);
+  font-size: 0.92rem;
+}
+
+.guven-listesi li {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: rgba(20, 23, 31, 0.78);
+  border: 1px solid var(--kenarlik);
+}
+
+/* ==========================================================================
+   BÖLÜMLER VE KARTLAR (CSS GRID KULLANIMI)
+   Grid: Kartları eşit sütunlar halinde düzenli bir ızgaraya dizer.
+   ========================================================================== */
+.bolum {
+  padding: 72px 0;
+}
+
+.bolum-koyu {
+  background-color: rgba(20, 23, 31, 0.55);
+  border-top: 1px solid var(--kenarlik);
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.bolum-baslik {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.bolum-baslik h2 {
+  font-size: 1.9rem;
+  margin-bottom: 8px;
+}
+
+.bolum-baslik p {
+  color: var(--ikincil-yazi);
+}
+
+/* BÖLÜM ARKA PLAN GÖRSELLERİ
+   Fotoğraf bölümün tamamının arkasında durur; üstüne koyu yarı saydam katman (gradient)
+   koyarak yazıların okunmasını sağlarız. Kartlar da hafif saydam ve bulanık (blur) olur. */
+.bolum-resimli {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-top: 1px solid var(--kenarlik);
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.bg-hizmetler {
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 16, 0.86) 0%, rgba(10, 12, 16, 0.7) 50%, rgba(10, 12, 16, 0.88) 100%),
+    url("./hizmetler-gorsel.jpg");
+}
+
+.bg-paketler {
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 16, 0.88) 0%, rgba(10, 12, 16, 0.74) 50%, rgba(10, 12, 16, 0.9) 100%),
+    url("./paketler-gorsel.jpg");
+}
+
+.bg-yorumlar {
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 16, 0.86) 0%, rgba(10, 12, 16, 0.7) 50%, rgba(10, 12, 16, 0.88) 100%),
+    url("./yorumlar-gorsel.jpg");
+}
+
+.bolum-resimli .kart {
+  background-color: rgba(20, 23, 31, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.bolum-resimli .bolum-baslik p {
+  color: #cbd2e0;
+}
+
+.kart {
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--kenarlik);
+  border-radius: 16px;
+  padding: 26px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kart:hover {
+  transform: translateY(-4px);
+  border-color: var(--ana-renk);
+}
+
+/* repeat(auto-fit, minmax(230px, 1fr)): Ekran genişliğine göre kartları otomatik sıraya dizer */
+.hizmet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.kart-ikon {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ana-renk);
+  background-color: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.hizmet-karti h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.hizmet-karti p {
+  color: var(--ikincil-yazi);
+  font-size: 0.94rem;
+}
+
+/* PAKETLER */
+.paket-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.paket-karti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.paket-karti.populer {
+  border: 2px solid var(--ana-renk);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.14);
+}
+
+.populer-etiket {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  background-color: var(--ana-renk);
+  color: #0a0c10;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.paket-karti h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.fiyat {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 18px;
+}
+
+.paket-ozellikler {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ikincil-yazi);
+  font-size: 0.94rem;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.paket-ozellikler li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.paket-ozellikler li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ana-renk);
+}
+
+.paket-randevu-btn {
+  width: 100%;
+}
+
+/* MÜŞTERİ YORUMLARI */
+.yorum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.yorum-karti {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yorum-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.yorum-yazar {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.yorum-puan {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  background-color: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.yorum-tarih {
+  color: var(--ikincil-yazi);
+  font-size: 0.82rem;
+}
+
+.yorum-metin {
+  color: var(--yazi-rengi);
+  font-size: 0.96rem;
+}
+
+.yorumlar-alt {
+  text-align: center;
+  margin-top: 28px;
+}
+
+/* İLETİŞİM */
+.iletisim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.iletisim-bilgi h3,
+.iletisim-aksiyon h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.bilgi-satiri {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.bilgi-satiri:last-of-type {
+  border-bottom: none;
+}
+
+.bilgi-satiri strong {
+  font-size: 0.85rem;
+  color: var(--ikincil-yazi);
+}
+
+.bilgi-satiri a:hover {
+  color: var(--ana-renk);
+}
+
+.iletisim-aksiyon p {
+  color: var(--ikincil-yazi);
+  margin-bottom: 18px;
+}
+
+.aksiyon-butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.iletisim-butonlar {
+  margin-top: 18px;
+}
+
+/* HIZLI WHATSAPP MESAJ FORMU */
+.mesaj-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mesaj-formu input,
+.mesaj-formu textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--kenarlik);
+  background-color: var(--arka-plan);
+  color: var(--yazi-rengi);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.mesaj-formu input:focus,
+.mesaj-formu textarea:focus {
+  outline: none;
+  border-color: var(--ana-renk);
+}
+
+/* ALT BİLGİ (FOOTER) */
+.alt-bilgi {
+  border-top: 1px solid var(--kenarlik);
+  padding: 24px 0;
+  color: var(--ikincil-yazi);
+  font-size: 0.9rem;
+}
+
+.alt-bilgi-icerik {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Masaüstünde mobil alt barı gizle */
+.mobil-alt-bar {
+  display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE (@media)
+   Ekran genişliği 768px ve altına düştüğünde (telefonlar) devreye giren kurallar.
+   ========================================================================== */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 72px;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .nav-linkler {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--kart-arka-plan);
+    border-bottom: 1px solid var(--kenarlik);
+    padding: 16px 20px;
+    gap: 14px;
+  }
+
+  /* app.js hamburger butonuna tıklanınca .acik sınıfını ekleyip çıkarır */
+  .nav-linkler.acik {
+    display: flex;
+  }
+
+  .paket-grid,
+  .yorum-grid,
+  .iletisim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobil-alt-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding: 10px 14px;
+    background-color: rgba(10, 12, 16, 0.95);
+    border-top: 1px solid var(--kenarlik);
+  }
+}
+
+/* Mobil ekranlarda ve dokunmatik cihazlarda (@media hover: none) klasik Instagram rengi sabit görünür */
+@media (max-width: 768px), (hover: none) {
+  .btn.instagram-link,
+  header .nav-linkler a.instagram-link {
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(220, 39, 67, 0.28);
+  }
+
+  .btn.instagram-link::before,
+  header .nav-linkler a.instagram-link::before {
+    opacity: 1;
+  }
+}
