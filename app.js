@@ -105,6 +105,9 @@ const haritaLinki = document.querySelector("#harita-link");
 if (haritaLinki) {
   haritaLinki.href = ISLETME.yolTarifiLinki;
 }
+document.querySelectorAll(".yol-tarifi-link").forEach((link) => {
+  link.href = ISLETME.yolTarifiLinki;
+});
 
 const yorumlarHaritaLinki = document.querySelector("#yorumlar-harita-link");
 if (yorumlarHaritaLinki) {
