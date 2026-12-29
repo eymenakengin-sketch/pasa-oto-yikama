@@ -54,21 +54,32 @@ if (temaButonu) {
   });
 }
 
-// 2) #22 MÜREKKEP DALGASI (RIPPLE) — tüm .btn elemanlarında
-document.querySelectorAll(".btn").forEach((btn) => {
-  btn.addEventListener("pointerdown", (e) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = btn.getBoundingClientRect();
-    const boyut = Math.max(rect.width, rect.height);
-    const dalga = document.createElement("span");
-    dalga.className = "ripple-dalga";
-    dalga.style.width = `${boyut}px`;
-    dalga.style.height = `${boyut}px`;
-    dalga.style.left = `${e.clientX - rect.left - boyut / 2}px`;
-    dalga.style.top = `${e.clientY - rect.top - boyut / 2}px`;
-    btn.appendChild(dalga);
-    dalga.addEventListener("animationend", () => dalga.remove());
-  });
+const azHareketSorgu = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function whatsappAc(url) {
+  const pencere = window.open(url, "_blank");
+  if (pencere) {
+    pencere.opener = null;
+  } else {
+    window.location.href = url;
+  }
+}
+
+// 2) #22 MÜREKKEP DALGASI (RIPPLE) — tek event delegation
+document.addEventListener("pointerdown", (e) => {
+  if (azHareketSorgu.matches) return;
+  const btn = e.target.closest(".btn");
+  if (!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const boyut = Math.max(rect.width, rect.height);
+  const dalga = document.createElement("span");
+  dalga.className = "ripple-dalga";
+  dalga.style.width = `${boyut}px`;
+  dalga.style.height = `${boyut}px`;
+  dalga.style.left = `${e.clientX - rect.left - boyut / 2}px`;
+  dalga.style.top = `${e.clientY - rect.top - boyut / 2}px`;
+  btn.appendChild(dalga);
+  dalga.addEventListener("animationend", () => dalga.remove(), { once: true });
 });
 
 // 3) MOBİL MENÜ AÇMA / KAPAMA
@@ -126,7 +137,7 @@ document.querySelectorAll(".paket-randevu-btn").forEach((buton) => {
       `Merhaba ${ISLETME.ad}, "${paketAdi}" hakkında fiyat ve randevu bilgisi almak istiyorum.`
     );
     bildirimGoster(`${paketAdi} için WhatsApp açılıyor...`);
-    window.open(`https://wa.me/${ISLETME.whatsapp}?text=${mesaj}`, "_blank", "noopener,noreferrer");
+    whatsappAc(`https://wa.me/${ISLETME.whatsapp}?text=${mesaj}`);
   });
 });
 
@@ -139,6 +150,7 @@ if (mesajFormu) {
   const mesajHata = document.querySelector("#mesaj-hata");
   const gonderBtn = document.querySelector("#gonder-btn");
   const gonderMetin = gonderBtn ? gonderBtn.querySelector(".gonder-metin") : null;
+  let gonderTimer = null;
 
   if (mesajAlani && mesajKapsayici && mesajHata) {
     mesajAlani.addEventListener("input", () => {
@@ -152,8 +164,8 @@ if (mesajFormu) {
   mesajFormu.addEventListener("submit", (olay) => {
     olay.preventDefault();
 
-    const musteriAd = adAlani ? adAlani.value.trim() : "";
-    const musteriMesaj = mesajAlani ? mesajAlani.value.trim() : "";
+    const musteriAd = adAlani ? adAlani.value.trim().slice(0, 80) : "";
+    const musteriMesaj = mesajAlani ? mesajAlani.value.trim().slice(0, 800) : "";
 
     if (!musteriMesaj) {
       if (mesajKapsayici && mesajHata) {
@@ -172,22 +184,19 @@ if (mesajFormu) {
       : `Merhaba ${ISLETME.ad}, ${musteriMesaj}`;
 
     if (gonderBtn && gonderMetin) {
+      clearTimeout(gonderTimer);
       gonderBtn.classList.remove("gonderildi");
       void gonderBtn.offsetWidth;
       gonderBtn.classList.add("gonderildi");
       gonderMetin.textContent = "WhatsApp'a Aktarıldı!";
-      setTimeout(() => {
+      gonderTimer = setTimeout(() => {
         gonderBtn.classList.remove("gonderildi");
         gonderMetin.textContent = "WhatsApp ile Gönder";
       }, 2200);
     }
 
     bildirimGoster("Mesajınız WhatsApp'a aktarılıyor...");
-    window.open(
-      `https://wa.me/${ISLETME.whatsapp}?text=${encodeURIComponent(tamMesaj)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    whatsappAc(`https://wa.me/${ISLETME.whatsapp}?text=${encodeURIComponent(tamMesaj)}`);
   });
 }
 
