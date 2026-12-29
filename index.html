@@ -21,6 +21,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Kayıtlı tema tercihini boyama öncesinde uygula (yanıp sönme olmasın) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pasa-tema");
+        if (t === "koyu") document.documentElement.setAttribute("data-tema", "koyu");
+      } catch (e) {}
+    })();
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,14 +76,6 @@
         </span>
       </a>
 
-      <button id="menu-btn" class="menu-btn" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
       <nav id="nav-linkler" class="nav-linkler" aria-label="Ana menü">
         <a href="#hizmetler">Hizmetler &amp; Tarife</a>
         <a href="#otopark">7/24 Otopark</a>
@@ -84,6 +86,29 @@
           <span>0546 427 23 71</span>
         </a>
       </nav>
+
+      <div class="nav-sag-kontroller">
+        <!-- #51 Gündüz / Gece Anahtarı (Day / Night Toggle) -->
+        <button id="tema-btn" class="tema-anahtar" type="button" role="switch" aria-checked="false" aria-label="Karanlık veya aydınlık temaya geç">
+          <span class="tema-ray" aria-hidden="true">
+            <span class="tema-yildiz y1"></span>
+            <span class="tema-yildiz y2"></span>
+            <span class="tema-yildiz y3"></span>
+            <span class="tema-bulut"></span>
+            <span class="tema-top">
+              <span class="tema-ay-kesik"></span>
+            </span>
+          </span>
+        </button>
+
+        <button id="menu-btn" class="menu-btn" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -94,8 +119,8 @@
       <div class="kapsayici hero-grid">
         <div class="hero-sol">
           <p class="ust-etiket">CİZRE · MERKEZ TOKİ ARKASI · 7/24 AÇIK</p>
-          <h1>Fırçasız köpüklü yıkama ve gece gündüz güvenli otopark.</h1>
-          <p class="hero-aciklama">
+          <h1 class="yazi-acilis-1">Fırçasız köpüklü yıkama ve gece gündüz güvenli otopark.</h1>
+          <p class="hero-aciklama yazi-acilis-2">
             Caferi Sadık (Cudi Mah.) Rengin Sokak'ta boyaya zarar vermeyen köpüklü dış yıkama, detaylı iç temizlik, cila uygulaması ve 24 saat açık otopark alanı.
           </p>
 
@@ -135,17 +160,20 @@
               <span class="konum-etiket">ADRES · CİZRE / ŞIRNAK</span>
               <p>Caferi Sadık (Cudi Mah.), Rengin Sk. No:1 — Merkez TOKİ Arkası</p>
             </div>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=37.322858,42.1830344" class="konum-rota-link" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=37.322858,42.1830344" class="konum-rota-link kayan-ok-btn" target="_blank" rel="noopener noreferrer">
               <span>Yol Tarifi</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              <span class="ok-yuva" aria-hidden="true">
+                <svg class="ok-1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <svg class="ok-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
             </a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- YIKAMA & BAKIM PANOSU (Hizmetler ve Paketler tek net listede) -->
-    <section id="hizmetler" class="bolum bolum-beyaz">
+    <!-- YIKAMA & BAKIM PANOSU -->
+    <section id="hizmetler" class="bolum bolum-yuzey">
       <div class="kapsayici">
         <div class="bolum-ust">
           <div>
@@ -215,8 +243,8 @@
       </div>
     </section>
 
-    <!-- 7/24 GÜVENLİ OTOPARK BANDI -->
-    <section id="otopark" class="bolum bolum-asfalt">
+    <!-- 7/24 GÜVENLİ OTOPARK BANDI (Yumuşak dengeli ton) -->
+    <section id="otopark" class="bolum bolum-otopark">
       <div class="kapsayici otopark-grid">
         <div class="otopark-sol">
           <div class="otopark-tabela" aria-hidden="true">
@@ -224,7 +252,7 @@
             <span class="tabela-saat">7/24</span>
           </div>
           <div>
-            <p class="bolum-etiket bolum-etiket-acik">GÜVENLİ OTOPARK ALANI</p>
+            <p class="bolum-etiket">GÜVENLİ OTOPARK ALANI</p>
             <h2>Aracınızı gece gündüz güvenle bırakın.</h2>
             <p class="otopark-metin">
               Merkez TOKİ arkasında, kolay giriş-çıkış imkanı sunan 7/24 açık otopark. İster günlük ister aylık park edin; isterseniz siz yokken aracınız yıkanıp hazır beklesin.
@@ -242,7 +270,7 @@
             <button type="button" class="btn btn-whatsapp paket-randevu-btn" data-paket="7/24 Otopark &amp; VIP Bakım">
               Otopark Bilgisi Al
             </button>
-            <a href="tel:+905464272371" class="btn btn-cerceve-acik ara-link">
+            <a href="tel:+905464272371" class="btn btn-cerceve ara-link">
               0546 427 23 71
             </a>
           </div>
@@ -260,8 +288,12 @@
           </div>
           <div class="yorum-ozet-sag">
             <span class="puan-sayac">14 Google Değerlendirmesi</span>
-            <a id="yorumlar-harita-link" href="https://maps.google.com" class="btn btn-cerceve" target="_blank" rel="noopener noreferrer">
-              Tüm Yorumları Gör
+            <a id="yorumlar-harita-link" href="https://maps.google.com" class="btn btn-cerceve kayan-ok-btn" target="_blank" rel="noopener noreferrer">
+              <span>Tüm Yorumları Gör</span>
+              <span class="ok-yuva" aria-hidden="true">
+                <svg class="ok-1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <svg class="ok-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
             </a>
           </div>
         </div>
@@ -303,7 +335,7 @@
     </section>
 
     <!-- KONUM VE HIZLI WHATSAPP MESAJI -->
-    <section id="iletisim" class="bolum bolum-beyaz">
+    <section id="iletisim" class="bolum bolum-yuzey">
       <div class="kapsayici iletisim-grid">
         <div class="iletisim-sol">
           <p class="bolum-etiket">KONUM &amp; ULAŞIM</p>
@@ -329,7 +361,7 @@
           </dl>
 
           <div class="iletisim-butonlar">
-            <a id="harita-link" href="https://maps.google.com" class="btn btn-mavi" target="_blank" rel="noopener noreferrer">
+            <a id="harita-link" href="https://maps.google.com" class="btn btn-mavi kayan-ok-btn" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span>Yol Tarifi Al</span>
             </a>
@@ -342,20 +374,22 @@
           <h3>WhatsApp'tan Hızlı Yazın</h3>
           <p>Araç tipinizi ve istediğiniz saati yazın, mesajınız doğrudan WhatsApp hattımıza düşsün.</p>
 
-          <form id="mesaj-formu" class="mesaj-formu">
+          <form id="mesaj-formu" class="mesaj-formu" novalidate>
             <label class="form-alan">
               <span>Adınız (isteğe bağlı)</span>
               <input id="musteri-ad" type="text" placeholder="Örn: Ahmet" />
             </label>
 
-            <label class="form-alan">
+            <label class="form-alan" id="mesaj-alan-kapsayici">
               <span>Mesajınız</span>
               <textarea id="musteri-mesaj" rows="4" placeholder="Örn: Bugün saat 16:00 için sedan iç-dış yıkama sırası ve fiyat bilgisi alabilir miyim?" required></textarea>
+              <span id="mesaj-hata" class="form-hata" role="alert" aria-live="polite"></span>
             </label>
 
-            <button type="submit" class="btn btn-whatsapp btn-tam">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>WhatsApp ile Gönder</span>
+            <!-- #47 Uçan Gönder (Send) butonu -->
+            <button id="gonder-btn" type="submit" class="btn btn-whatsapp btn-tam gonder-btn">
+              <svg class="ucak-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span class="gonder-metin">WhatsApp ile Gönder</span>
             </button>
           </form>
         </div>
@@ -370,6 +404,9 @@
       <p class="tasarim-imza">Tasarım: Eymen Akengin · Nexis Studio</p>
     </div>
   </footer>
+
+  <!-- #17 Bildirim (Toast) -->
+  <div id="toast-bildirim" class="toast-bildirim" role="status" aria-live="polite" aria-hidden="true"></div>
 
   <!-- Mobil sabit alt iletişim çubuğu -->
   <div class="mobil-alt-bar" aria-label="Hızlı iletişim">

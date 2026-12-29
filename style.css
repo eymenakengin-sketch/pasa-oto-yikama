@@ -1,26 +1,69 @@
 /* ==========================================================================
    PAŞA OTO YIKAMA & OTOPARK — CİZRE
-   Temiz taş/beton yüzeyi, ıslak asfalt tipografisi ve otopark kobalt mavisi.
-   Buzlu cam, neon parlama ve sahte lüks gradyanlar yok.
+   Yumuşak, göz yormayan aydınlık ve karanlık tema dengesi + akıcı tema geçişi.
+   Mikro-etkileşimler: #51 Gündüz/Gece, #13 Yazı açılışı, #22 Ripple,
+   #34 Kayan ok, #47 Uçan gönder, #10 Hata titremesi, #17 Toast bildirim.
    ========================================================================== */
 
 :root {
-  --tas: #eceff2;
-  --beyaz: #ffffff;
-  --asfalt: #12161c;
-  --asfalt-ikincil: #1c222b;
-  --yazi: #161b22;
-  --yazi-soluk: #4e5968;
-  --cizgi: #d0d7de;
-  --cizgi-koyu: #2a323e;
-  --mavi: #0a58ca;
-  --mavi-koyu: #084298;
+  /* Aydınlık Tema — yumuşak taş & kırık beyaz (sert siyah/beyaz kontrastı yok) */
+  --zemin-ana: #edf0f4;
+  --yuzey: #f7f8fa;
+  --yuzey-kart: #ffffff;
+  --yuzey-vurgu: #e8f0fc;
+  --otopark-zemin: #e2e8f0;
+  --otopark-kart: #f1f5f9;
+  --yazi: #1e293b;
+  --yazi-baslik: #0f172a;
+  --yazi-soluk: #526071;
+  --cizgi: #cfd7e3;
+  --cizgi-guclu: #334155;
+  --mavi: #1d4ed8;
+  --mavi-koyu: #1e40af;
   --yesil: #15803d;
   --yesil-koyu: #166534;
+  --hata: #dc2626;
+  --nav-tel-bg: #1e293b;
+  --nav-tel-yazi: #f8fafc;
+  --footer-bg: #e2e8f0;
+  --footer-yazi: #475569;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+
+  --tema-gecis: 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  --yay: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --giris: cubic-bezier(0.22, 1, 0.36, 1);
+  --cikis: cubic-bezier(0.4, 0, 1, 1);
 
   --font-baslik: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-govde: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Karanlık Tema — göz yormayan derin kayrak tonları */
+html[data-tema="koyu"] {
+  --zemin-ana: #0f141c;
+  --yuzey: #151c27;
+  --yuzey-kart: #1b2432;
+  --yuzey-vurgu: #18273e;
+  --otopark-zemin: #121a26;
+  --otopark-kart: #1b2535;
+  --yazi: #d8e1ec;
+  --yazi-baslik: #f1f5f9;
+  --yazi-soluk: #94a3b8;
+  --cizgi: #263244;
+  --cizgi-guclu: #475569;
+  --mavi: #3b82f6;
+  --mavi-koyu: #2563eb;
+  --yesil: #16a34a;
+  --yesil-koyu: #15803d;
+  --hata: #f87171;
+  --nav-tel-bg: #2563eb;
+  --nav-tel-yazi: #ffffff;
+  --footer-bg: #0c1017;
+  --footer-yazi: #8b9bb0;
+  --input-bg: #0f151e;
+  --input-border: #2e3b4e;
 }
 
 *,
@@ -35,12 +78,34 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--tas);
+  background-color: var(--zemin-ana);
   color: var(--yazi);
   font-family: var(--font-govde);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--tema-gecis), color var(--tema-gecis);
+}
+
+/* Tema geçişinde tüm ana yüzeyler yumuşak ve eşzamanlı akar */
+.ust-bar,
+.hero,
+.hero-sag,
+.hero-konum-serit,
+.bolum,
+.pano-satir,
+.otopark-sag,
+.yorum-karti,
+.iletisim-form-kutu,
+.alt-bilgi,
+.mobil-alt-bar,
+.nav-linkler,
+.form-alan input,
+.form-alan textarea {
+  transition:
+    background-color var(--tema-gecis),
+    color var(--tema-gecis),
+    border-color var(--tema-gecis);
 }
 
 img {
@@ -66,8 +131,8 @@ textarea:focus-visible {
   position: absolute;
   left: -9999px;
   top: 12px;
-  background: var(--asfalt);
-  color: var(--beyaz);
+  background: var(--mavi);
+  color: #ffffff;
   padding: 10px 16px;
   font-weight: 600;
   z-index: 200;
@@ -83,27 +148,61 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   BUTONLAR
+   #13 YAZI AÇILIŞI (İkinci satır arkadan netleşerek gelir)
+   ========================================================================== */
+@keyframes yaziAcilis {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.yazi-acilis-1 {
+  animation: yaziAcilis 520ms var(--giris) both;
+}
+
+.yazi-acilis-2 {
+  animation: yaziAcilis 540ms var(--giris) 130ms both;
+}
+
+/* ==========================================================================
+   BUTONLAR & #22 MÜREKKEP DALGASI (RIPPLE)
    ========================================================================== */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border: 2px solid transparent;
-  border-radius: 4px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
   font-family: var(--font-govde);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.985);
 }
 
 .btn-whatsapp {
   background-color: var(--yesil);
-  color: var(--beyaz);
+  color: #ffffff;
 }
 
 .btn-whatsapp:hover {
@@ -112,7 +211,7 @@ textarea:focus-visible {
 
 .btn-mavi {
   background-color: var(--mavi);
-  color: var(--beyaz);
+  color: #ffffff;
 }
 
 .btn-mavi:hover {
@@ -121,28 +220,188 @@ textarea:focus-visible {
 
 .btn-cerceve {
   background-color: transparent;
-  border-color: var(--asfalt);
-  color: var(--asfalt);
+  border-color: var(--cizgi-guclu);
+  color: var(--yazi-baslik);
 }
 
 .btn-cerceve:hover {
-  background-color: var(--asfalt);
-  color: var(--beyaz);
-}
-
-.btn-cerceve-acik {
-  background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.35);
-  color: var(--beyaz);
-}
-
-.btn-cerceve-acik:hover {
-  border-color: var(--beyaz);
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--yazi-baslik);
+  border-color: var(--yazi-baslik);
+  color: var(--yuzey);
 }
 
 .btn-tam {
   width: 100%;
+}
+
+/* #22 Ripple halkası */
+.ripple-dalga {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.34);
+  transform: scale(0);
+  animation: rippleYayil 480ms var(--giris) forwards;
+}
+
+.btn-cerceve .ripple-dalga {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+@keyframes rippleYayil {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   #34 KAYAN OK (ARROW SLIDE)
+   ========================================================================== */
+.ok-yuva {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.ok-yuva svg {
+  position: absolute;
+  transition: transform 240ms var(--giris);
+}
+
+.ok-yuva .ok-1 {
+  transform: translateX(0);
+}
+
+.ok-yuva .ok-2 {
+  transform: translateX(-130%);
+}
+
+.kayan-ok-btn:hover .ok-1,
+.kayan-ok-btn:focus-visible .ok-1 {
+  transform: translateX(130%);
+}
+
+.kayan-ok-btn:hover .ok-2,
+.kayan-ok-btn:focus-visible .ok-2 {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   #51 GÜNDÜZ / GECE ANAHTARI (DAY / NIGHT TOGGLE)
+   ========================================================================== */
+.tema-anahtar {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tema-ray {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #bae6fd, #93c5fd);
+  border: 1.5px solid #93c5fd;
+  overflow: hidden;
+  transition: background var(--tema-gecis), border-color var(--tema-gecis);
+}
+
+html[data-tema="koyu"] .tema-ray {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-color: #334155;
+}
+
+.tema-top {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+  transition:
+    transform 480ms var(--yay),
+    background-color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+html[data-tema="koyu"] .tema-top {
+  transform: translateX(28px);
+  background: #e2e8f0;
+  box-shadow: 0 0 0 2px rgba(226, 232, 240, 0.14);
+}
+
+.tema-ay-kesik {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #162032;
+  transform: scale(0) translate(8px, -8px);
+  opacity: 0;
+  transition: transform 420ms var(--giris), opacity 320ms ease;
+}
+
+html[data-tema="koyu"] .tema-ay-kesik {
+  transform: scale(1) translate(-3px, 2px);
+  opacity: 1;
+}
+
+.tema-bulut {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  width: 14px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  transition: transform 400ms var(--giris), opacity 300ms ease;
+}
+
+.tema-bulut::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+html[data-tema="koyu"] .tema-bulut {
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.tema-yildiz {
+  position: absolute;
+  border-radius: 50%;
+  background: #f8fafc;
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 380ms var(--yay), opacity 320ms ease;
+}
+
+.tema-yildiz.y1 { top: 8px; left: 10px; width: 3px; height: 3px; transition-delay: 80ms; }
+.tema-yildiz.y2 { top: 18px; left: 17px; width: 2.5px; height: 2.5px; transition-delay: 140ms; }
+.tema-yildiz.y3 { top: 11px; left: 23px; width: 2px; height: 2px; transition-delay: 200ms; }
+
+html[data-tema="koyu"] .tema-yildiz {
+  opacity: 0.92;
+  transform: scale(1);
 }
 
 /* ==========================================================================
@@ -152,15 +411,15 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--beyaz);
-  border-bottom: 2px solid var(--asfalt);
+  background-color: var(--yuzey);
+  border-bottom: 1.5px solid var(--cizgi);
 }
 
 .nav-icerik {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   min-height: 72px;
 }
 
@@ -176,12 +435,12 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   background-color: var(--mavi);
-  color: var(--beyaz);
+  color: #ffffff;
   font-family: var(--font-baslik);
   font-size: 1.7rem;
   font-weight: 800;
   line-height: 1;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .marka-metin {
@@ -195,7 +454,7 @@ textarea:focus-visible {
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .marka-metin span {
@@ -208,7 +467,7 @@ textarea:focus-visible {
 .nav-linkler {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .nav-linkler a {
@@ -226,16 +485,22 @@ textarea:focus-visible {
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
-  background-color: var(--asfalt);
-  color: var(--beyaz);
-  border-radius: 4px;
+  background-color: var(--nav-tel-bg);
+  color: var(--nav-tel-yazi);
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 0.84rem;
 }
 
 .nav-linkler .nav-tel:hover {
   background-color: var(--mavi);
-  color: var(--beyaz);
+  color: #ffffff;
+}
+
+.nav-sag-kontroller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .menu-btn {
@@ -244,10 +509,10 @@ textarea:focus-visible {
   justify-content: center;
   width: 42px;
   height: 42px;
-  background: var(--tas);
+  background: var(--zemin-ana);
   border: 1px solid var(--cizgi);
-  border-radius: 4px;
-  color: var(--asfalt);
+  border-radius: 6px;
+  color: var(--yazi-baslik);
   cursor: pointer;
 }
 
@@ -255,8 +520,8 @@ textarea:focus-visible {
    HERO (ASİMETRİK 2 SÜTUN)
    ========================================================================== */
 .hero {
-  background-color: var(--tas);
-  padding: 56px 0 64px;
+  background-color: var(--zemin-ana);
+  padding: 54px 0 62px;
   border-bottom: 1px solid var(--cizgi);
 }
 
@@ -279,18 +544,18 @@ textarea:focus-visible {
 .hero h1 {
   margin: 0 0 18px;
   font-family: var(--font-baslik);
-  font-size: clamp(2.8rem, 5.6vw, 4.4rem);
+  font-size: clamp(2.8rem, 5.6vw, 4.35rem);
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .hero-aciklama {
   margin: 0 0 28px;
   max-width: 52ch;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--yazi-soluk);
 }
 
@@ -298,7 +563,7 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .hero-veri {
@@ -307,7 +572,7 @@ textarea:focus-visible {
   gap: 16px;
   margin: 0;
   padding-top: 22px;
-  border-top: 2px solid var(--asfalt);
+  border-top: 1.5px solid var(--cizgi-guclu);
 }
 
 .hero-veri dt {
@@ -321,9 +586,9 @@ textarea:focus-visible {
 
 .hero-veri dd {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .hero-veri dd span {
@@ -333,9 +598,9 @@ textarea:focus-visible {
 }
 
 .hero-sag {
-  background-color: var(--beyaz);
-  border: 2px solid var(--asfalt);
-  border-radius: 4px;
+  background-color: var(--yuzey-kart);
+  border: 1.5px solid var(--cizgi);
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -343,7 +608,7 @@ textarea:focus-visible {
   margin: 0;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: var(--asfalt);
+  background-color: #161c24;
 }
 
 .hero-gorsel-kutu img {
@@ -358,7 +623,7 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 16px;
   padding: 18px 20px;
-  border-top: 2px solid var(--asfalt);
+  border-top: 1px solid var(--cizgi);
 }
 
 .konum-etiket {
@@ -374,7 +639,7 @@ textarea:focus-visible {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
   line-height: 1.4;
 }
 
@@ -382,20 +647,21 @@ textarea:focus-visible {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   padding: 9px 12px;
-  background-color: var(--tas);
+  background-color: var(--zemin-ana);
   border: 1px solid var(--cizgi);
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .konum-rota-link:hover {
   background-color: var(--mavi);
   border-color: var(--mavi);
-  color: var(--beyaz);
+  color: #ffffff;
 }
 
 /* ==========================================================================
@@ -404,21 +670,19 @@ textarea:focus-visible {
 .bolum {
   padding: 72px 0;
   scroll-margin-top: 76px;
+  border-bottom: 1px solid var(--cizgi);
 }
 
-.bolum-beyaz {
-  background-color: var(--beyaz);
-  border-bottom: 1px solid var(--cizgi);
+.bolum-yuzey {
+  background-color: var(--yuzey);
 }
 
 .bolum-tas {
-  background-color: var(--tas);
-  border-bottom: 1px solid var(--cizgi);
+  background-color: var(--zemin-ana);
 }
 
-.bolum-asfalt {
-  background-color: var(--asfalt);
-  color: var(--beyaz);
+.bolum-otopark {
+  background-color: var(--otopark-zemin);
 }
 
 .bolum-etiket {
@@ -431,18 +695,15 @@ textarea:focus-visible {
   color: var(--mavi);
 }
 
-.bolum-etiket-acik {
-  color: #7cb3ff;
-}
-
 .bolum h2 {
   margin: 0;
   font-family: var(--font-baslik);
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-size: clamp(2.1rem, 4vw, 3.05rem);
   font-weight: 800;
   line-height: 1.02;
   text-transform: uppercase;
   letter-spacing: -0.01em;
+  color: var(--yazi-baslik);
 }
 
 .bolum-ust {
@@ -450,7 +711,7 @@ textarea:focus-visible {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   gap: 28px;
   align-items: end;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .bolum-ozet {
@@ -460,11 +721,11 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   YIKAMA & BAKIM PANOSU (SATIR BAZLI TARİFE)
+   YIKAMA & BAKIM PANOSU
    ========================================================================== */
 .pano-liste {
-  border-top: 2px solid var(--asfalt);
-  border-bottom: 2px solid var(--asfalt);
+  border-top: 1.5px solid var(--cizgi-guclu);
+  border-bottom: 1.5px solid var(--cizgi-guclu);
 }
 
 .pano-satir {
@@ -481,7 +742,7 @@ textarea:focus-visible {
 }
 
 .pano-satir-one {
-  background-color: #f4f8ff;
+  background-color: var(--yuzey-vurgu);
   border-left: 4px solid var(--mavi);
 }
 
@@ -510,15 +771,15 @@ textarea:focus-visible {
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1.1;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .pano-etiket {
   display: inline-block;
   padding: 3px 9px;
-  background-color: var(--tas);
+  background-color: var(--zemin-ana);
   border: 1px solid var(--cizgi);
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--yazi-soluk);
@@ -527,7 +788,7 @@ textarea:focus-visible {
 .pano-etiket-vurgu {
   background-color: var(--mavi);
   border-color: var(--mavi);
-  color: var(--beyaz);
+  color: #ffffff;
 }
 
 .pano-aciklama {
@@ -542,7 +803,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   7/24 OTOPARK BANDI
+   7/24 OTOPARK BANDI (Sert siyah yerine yumuşak kontrastlı bölüm)
    ========================================================================== */
 .otopark-grid {
   display: grid;
@@ -561,8 +822,8 @@ textarea:focus-visible {
   flex-shrink: 0;
   width: 84px;
   background-color: var(--mavi);
-  border: 2px solid var(--beyaz);
-  border-radius: 6px;
+  border: 2px solid var(--yuzey-kart);
+  border-radius: 8px;
   text-align: center;
   overflow: hidden;
 }
@@ -574,14 +835,14 @@ textarea:focus-visible {
   font-size: 3.1rem;
   font-weight: 800;
   line-height: 0.9;
-  color: var(--beyaz);
+  color: #ffffff;
 }
 
 .tabela-saat {
   display: block;
   padding: 5px 0;
-  background-color: var(--beyaz);
-  color: var(--asfalt);
+  background-color: var(--yuzey-kart);
+  color: var(--yazi-baslik);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
@@ -590,14 +851,14 @@ textarea:focus-visible {
 .otopark-metin {
   margin: 14px 0 0;
   max-width: 52ch;
-  color: #c5cedb;
+  color: var(--yazi-soluk);
   font-size: 1rem;
 }
 
 .otopark-sag {
-  background-color: var(--asfalt-ikincil);
-  border: 1px solid var(--cizgi-koyu);
-  border-radius: 4px;
+  background-color: var(--otopark-kart);
+  border: 1.5px solid var(--cizgi);
+  border-radius: 8px;
   padding: 24px;
 }
 
@@ -613,7 +874,7 @@ textarea:focus-visible {
   position: relative;
   padding-left: 18px;
   font-size: 0.94rem;
-  color: #e2e8f0;
+  color: var(--yazi);
 }
 
 .otopark-maddeler li::before {
@@ -623,7 +884,7 @@ textarea:focus-visible {
   top: 9px;
   width: 8px;
   height: 2px;
-  background-color: #7cb3ff;
+  background-color: var(--mavi);
 }
 
 .otopark-butonlar {
@@ -668,10 +929,10 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 18px;
   padding: 24px;
-  background-color: var(--beyaz);
+  background-color: var(--yuzey-kart);
   border: 1px solid var(--cizgi);
-  border-top: 3px solid var(--asfalt);
-  border-radius: 4px;
+  border-top: 3px solid var(--mavi);
+  border-radius: 6px;
 }
 
 .yorum-metin {
@@ -686,12 +947,12 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--tas);
+  border-top: 1px solid var(--cizgi);
 }
 
 .yorum-alt strong {
   font-size: 0.94rem;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .yorum-alt span {
@@ -701,7 +962,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   İLETİŞİM & FORM
+   İLETİŞİM, #10 HATA TİTREMESİ & #47 UÇAN GÖNDER
    ========================================================================== */
 .iletisim-grid {
   display: grid;
@@ -712,7 +973,7 @@ textarea:focus-visible {
 
 .iletisim-liste {
   margin: 24px 0 28px;
-  border-top: 2px solid var(--asfalt);
+  border-top: 1.5px solid var(--cizgi-guclu);
 }
 
 .iletisim-liste div {
@@ -733,7 +994,7 @@ textarea:focus-visible {
   margin: 0;
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .iletisim-liste dd a {
@@ -754,9 +1015,9 @@ textarea:focus-visible {
 }
 
 .iletisim-form-kutu {
-  background-color: var(--tas);
-  border: 2px solid var(--asfalt);
-  border-radius: 4px;
+  background-color: var(--yuzey-kart);
+  border: 1.5px solid var(--cizgi);
+  border-radius: 8px;
   padding: 28px;
 }
 
@@ -766,7 +1027,7 @@ textarea:focus-visible {
   font-size: 1.8rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .iletisim-form-kutu > p {
@@ -785,19 +1046,19 @@ textarea:focus-visible {
   gap: 6px;
 }
 
-.form-alan span {
+.form-alan > span:first-child {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--asfalt);
+  color: var(--yazi-baslik);
 }
 
 .form-alan input,
 .form-alan textarea {
   width: 100%;
   padding: 12px 14px;
-  background-color: var(--beyaz);
-  border: 1px solid #b6c0cc;
-  border-radius: 4px;
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 6px;
   font-family: var(--font-govde);
   font-size: 0.95rem;
   color: var(--yazi);
@@ -808,12 +1069,87 @@ textarea:focus-visible {
   min-height: 100px;
 }
 
+/* #10 Hata titremesi (azalan genlikli) */
+@keyframes hataTitreme {
+  0% { transform: translateX(0); }
+  18% { transform: translateX(-9px); }
+  36% { transform: translateX(7.5px); }
+  54% { transform: translateX(-5.5px); }
+  72% { transform: translateX(3.5px); }
+  88% { transform: translateX(-1.5px); }
+  100% { transform: translateX(0); }
+}
+
+.hata-aktif textarea {
+  border-color: var(--hata);
+}
+
+.hata-titre {
+  animation: hataTitreme 380ms ease;
+}
+
+.form-hata {
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--hata);
+}
+
+/* #47 Uçan Gönder (Send) */
+.gonder-btn .ucak-ikon {
+  transition: transform 420ms var(--giris), opacity 320ms ease;
+}
+
+.gonder-btn.gonderildi .ucak-ikon {
+  animation: ucakFirla 520ms var(--giris) forwards;
+}
+
+@keyframes ucakFirla {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  25% { transform: translate(-3px, 2px) scale(0.95); opacity: 1; }
+  100% { transform: translate(34px, -26px) scale(0.72); opacity: 0; }
+}
+
+/* ==========================================================================
+   #17 BİLDİRİM (TOAST — yumuşak girer, hızlı çıkar)
+   ========================================================================== */
+.toast-bildirim {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 220;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background-color: var(--yazi-baslik);
+  color: var(--yuzey);
+  font-size: 0.88rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate(-50%, 14px) scale(0.96);
+  transition:
+    opacity 160ms var(--cikis),
+    transform 160ms var(--cikis),
+    filter 160ms var(--cikis);
+}
+
+.toast-bildirim.gorunur {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    opacity 320ms var(--giris),
+    transform 320ms var(--giris),
+    filter 320ms var(--giris);
+}
+
 /* ==========================================================================
    FOOTER & MOBİL SABİT BAR
    ========================================================================== */
 .alt-bilgi {
-  background-color: var(--asfalt);
-  color: #aeb8c6;
+  background-color: var(--footer-bg);
+  color: var(--footer-yazi);
   padding: 26px 0;
   font-size: 0.88rem;
 }
@@ -833,7 +1169,6 @@ textarea:focus-visible {
 .tasarim-imza {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #8b96a6;
 }
 
 .mobil-alt-bar {
@@ -862,7 +1197,7 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   body {
     padding-bottom: 72px;
   }
@@ -884,8 +1219,8 @@ textarea:focus-visible {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background-color: var(--beyaz);
-    border-bottom: 2px solid var(--asfalt);
+    background-color: var(--yuzey);
+    border-bottom: 1.5px solid var(--cizgi);
     padding: 8px 14px 16px;
   }
 
@@ -895,7 +1230,7 @@ textarea:focus-visible {
 
   .nav-linkler a {
     padding: 12px 6px;
-    border-bottom: 1px solid var(--tas);
+    border-bottom: 1px solid var(--cizgi);
   }
 
   .nav-linkler .nav-tel {
@@ -953,6 +1288,10 @@ textarea:focus-visible {
     padding: 20px;
   }
 
+  .toast-bildirim {
+    bottom: 84px;
+  }
+
   .mobil-alt-bar {
     position: fixed;
     left: 0;
@@ -963,8 +1302,8 @@ textarea:focus-visible {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 10px 14px;
-    background-color: var(--beyaz);
-    border-top: 2px solid var(--asfalt);
+    background-color: var(--yuzey);
+    border-top: 1.5px solid var(--cizgi);
   }
 
   .mobil-alt-bar .btn {
@@ -977,7 +1316,11 @@ textarea:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .btn {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

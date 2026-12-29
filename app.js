@@ -1,34 +1,87 @@
 // ============================================================================
 // İŞLETME AYARLARI (Paşa Oto Yıkama & Otopark - Cizre / Şırnak)
-// Başka bir müşteri için site hazırlarken sadece buradaki bilgileri güncellemen yeterli.
 // ============================================================================
 const ISLETME = {
   ad: "Paşa Oto Yıkama & Otopark",
-  // Telefon ve WhatsApp numarasını başında "+" olmadan yaz (Örnek: "905321234567")
   telefon: "905464272371",
   whatsapp: "905464272371",
-  // Yol Tarifi butonu için doğrudan Google Haritalar rota linki
   yolTarifiLinki: "https://www.google.com/maps/dir/?api=1&destination=37.322858,42.1830344",
-  // Tüm yorumları görmek için işletmenin Google Maps sayfası
   haritaSayfasiLinki: "https://www.google.com/maps/place/Pa%C5%9Fa+oto+y%C4%B1kama%26oto+park/@37.3228175,41.5239002,9z/data=!4m10!1m2!2m1!1sPa%C5%9Fa+Oto+Y%C4%B1kama+Otopark!3m6!1s0x4009654b3aeef6d3:0x1a6c82318034c4e5!8m2!3d37.322858!4d42.1830344!15sChlQYcWfYSBPdG8gWcSxa2FtYSBPdG9wYXJrkgEIY2FyX3dhc2jgAQA!16s%2Fg%2F11njqb4hvj?entry=ttu",
   instagram: "https://www.instagram.com/pasa_otoyikama73/"
 };
 
-// 1) MOBİL MENÜ AÇMA / KAPAMA
-// document.querySelector: Sayfadan tek bir HTML elemanını id veya class ile seçer.
+// 0) #17 BİLDİRİM (TOAST — yumuşak giriş, hızlı çıkış)
+const toastEl = document.querySelector("#toast-bildirim");
+let toastZamanlayici = null;
+function bildirimGoster(metin) {
+  if (!toastEl) return;
+  toastEl.textContent = metin;
+  toastEl.setAttribute("aria-hidden", "false");
+  toastEl.classList.add("gorunur");
+  clearTimeout(toastZamanlayici);
+  toastZamanlayici = setTimeout(() => {
+    toastEl.classList.remove("gorunur");
+    toastEl.setAttribute("aria-hidden", "true");
+  }, 2400);
+}
+
+// 1) #51 GÜNDÜZ / GECE ANAHTARI (AKICI TEMA GEÇİŞİ)
+const temaButonu = document.querySelector("#tema-btn");
+function temaDurumunuGuncelle(koyuMu) {
+  if (koyuMu) {
+    document.documentElement.setAttribute("data-tema", "koyu");
+  } else {
+    document.documentElement.removeAttribute("data-tema");
+  }
+  if (temaButonu) {
+    temaButonu.setAttribute("aria-checked", String(koyuMu));
+    temaButonu.setAttribute(
+      "aria-label",
+      koyuMu ? "Aydınlık temaya geç" : "Karanlık temaya geç"
+    );
+  }
+}
+
+temaDurumunuGuncelle(document.documentElement.getAttribute("data-tema") === "koyu");
+
+if (temaButonu) {
+  temaButonu.addEventListener("click", () => {
+    const simdiKoyu = document.documentElement.getAttribute("data-tema") !== "koyu";
+    temaDurumunuGuncelle(simdiKoyu);
+    try {
+      localStorage.setItem("pasa-tema", simdiKoyu ? "koyu" : "acik");
+    } catch {}
+  });
+}
+
+// 2) #22 MÜREKKEP DALGASI (RIPPLE) — tüm .btn elemanlarında
+document.querySelectorAll(".btn").forEach((btn) => {
+  btn.addEventListener("pointerdown", (e) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = btn.getBoundingClientRect();
+    const boyut = Math.max(rect.width, rect.height);
+    const dalga = document.createElement("span");
+    dalga.className = "ripple-dalga";
+    dalga.style.width = `${boyut}px`;
+    dalga.style.height = `${boyut}px`;
+    dalga.style.left = `${e.clientX - rect.left - boyut / 2}px`;
+    dalga.style.top = `${e.clientY - rect.top - boyut / 2}px`;
+    btn.appendChild(dalga);
+    dalga.addEventListener("animationend", () => dalga.remove());
+  });
+});
+
+// 3) MOBİL MENÜ AÇMA / KAPAMA
 const menuButonu = document.querySelector("#menu-btn");
 const navLinkler = document.querySelector("#nav-linkler");
 
 if (menuButonu && navLinkler) {
-  // addEventListener: Kullanıcı butona tıkladığında ("click") çalışacak kodu tanımlar.
   menuButonu.addEventListener("click", () => {
     const acikMi = navLinkler.classList.toggle("acik");
     menuButonu.setAttribute("aria-expanded", String(acikMi));
   });
 
-  // Mobilde bir menü linkine tıklayınca menüyü otomatik kapat
-  const menudekiLinkler = navLinkler.querySelectorAll("a");
-  menudekiLinkler.forEach((link) => {
+  navLinkler.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       navLinkler.classList.remove("acik");
       menuButonu.setAttribute("aria-expanded", "false");
@@ -36,15 +89,12 @@ if (menuButonu && navLinkler) {
   });
 }
 
-// 2) TELEFON, WHATSAPP VE HARİTA LİNKLERİNİ OTOMATİK DOLDURMA
-// document.querySelectorAll: Aynı class'a sahip tüm elemanları bir liste olarak seçer.
-const aramaLinkleri = document.querySelectorAll(".ara-link");
-aramaLinkleri.forEach((link) => {
+// 4) TELEFON, WHATSAPP VE HARİTA LİNKLERİNİ OTOMATİK DOLDURMA
+document.querySelectorAll(".ara-link").forEach((link) => {
   link.href = `tel:+${ISLETME.telefon}`;
 });
 
-const genelWhatsappLinkleri = document.querySelectorAll(".whatsapp-genel");
-genelWhatsappLinkleri.forEach((link) => {
+document.querySelectorAll(".whatsapp-genel").forEach((link) => {
   const hazirMesaj = encodeURIComponent(
     `Merhaba ${ISLETME.ad}, oto yıkama veya otopark randevusu hakkında bilgi almak istiyorum.`
   );
@@ -61,50 +111,84 @@ if (yorumlarHaritaLinki) {
   yorumlarHaritaLinki.href = ISLETME.haritaSayfasiLinki;
 }
 
-const instagramLinkleri = document.querySelectorAll(".instagram-link");
-instagramLinkleri.forEach((link) => {
+document.querySelectorAll(".instagram-link").forEach((link) => {
   link.href = ISLETME.instagram;
 });
 
-// 3) PAKET RANDEVU BUTONLARI (data-paket OKUMA)
-// dataset: HTML'deki data-* özelliklerini JavaScript'ten kolayca okumamızı sağlar.
-const paketButonlari = document.querySelectorAll(".paket-randevu-btn");
-paketButonlari.forEach((buton) => {
+// 5) PAKET RANDEVU BUTONLARI (data-paket OKUMA)
+document.querySelectorAll(".paket-randevu-btn").forEach((buton) => {
   buton.addEventListener("click", () => {
     const paketAdi = buton.dataset.paket || "Oto Yıkama";
     const mesaj = encodeURIComponent(
       `Merhaba ${ISLETME.ad}, "${paketAdi}" hakkında fiyat ve randevu bilgisi almak istiyorum.`
     );
-    const whatsappAdresi = `https://wa.me/${ISLETME.whatsapp}?text=${mesaj}`;
-    window.open(whatsappAdresi, "_blank", "noopener,noreferrer");
+    bildirimGoster(`${paketAdi} için WhatsApp açılıyor...`);
+    window.open(`https://wa.me/${ISLETME.whatsapp}?text=${mesaj}`, "_blank", "noopener,noreferrer");
   });
 });
 
-// 4) HIZLI MESAJ FORMUNU WHATSAPP'A BAĞLAMA
+// 6) HIZLI MESAJ FORMU (#10 Hata titremesi + #47 Uçan gönder)
 const mesajFormu = document.querySelector("#mesaj-formu");
 if (mesajFormu) {
-  mesajFormu.addEventListener("submit", (olay) => {
-    // preventDefault(): Form gönderilince sayfanın yenilenmesini engeller.
-    olay.preventDefault();
+  const adAlani = document.querySelector("#musteri-ad");
+  const mesajAlani = document.querySelector("#musteri-mesaj");
+  const mesajKapsayici = document.querySelector("#mesaj-alan-kapsayici");
+  const mesajHata = document.querySelector("#mesaj-hata");
+  const gonderBtn = document.querySelector("#gonder-btn");
+  const gonderMetin = gonderBtn ? gonderBtn.querySelector(".gonder-metin") : null;
 
-    const adAlani = document.querySelector("#musteri-ad");
-    const mesajAlani = document.querySelector("#musteri-mesaj");
+  if (mesajAlani && mesajKapsayici && mesajHata) {
+    mesajAlani.addEventListener("input", () => {
+      if (mesajAlani.value.trim()) {
+        mesajKapsayici.classList.remove("hata-aktif");
+        mesajHata.textContent = "";
+      }
+    });
+  }
+
+  mesajFormu.addEventListener("submit", (olay) => {
+    olay.preventDefault();
 
     const musteriAd = adAlani ? adAlani.value.trim() : "";
     const musteriMesaj = mesajAlani ? mesajAlani.value.trim() : "";
 
-    if (!musteriMesaj) return;
+    if (!musteriMesaj) {
+      if (mesajKapsayici && mesajHata) {
+        mesajKapsayici.classList.add("hata-aktif");
+        mesajHata.textContent = "Lütfen kısaca aracınızı veya isteğinizi yazın.";
+        mesajKapsayici.classList.remove("hata-titre");
+        void mesajKapsayici.offsetWidth;
+        mesajKapsayici.classList.add("hata-titre");
+      }
+      if (mesajAlani) mesajAlani.focus();
+      return;
+    }
 
     const tamMesaj = musteriAd
       ? `Merhaba ${ISLETME.ad}, ben ${musteriAd}. ${musteriMesaj}`
       : `Merhaba ${ISLETME.ad}, ${musteriMesaj}`;
 
-    const whatsappAdresi = `https://wa.me/${ISLETME.whatsapp}?text=${encodeURIComponent(tamMesaj)}`;
-    window.open(whatsappAdresi, "_blank", "noopener,noreferrer");
+    if (gonderBtn && gonderMetin) {
+      gonderBtn.classList.remove("gonderildi");
+      void gonderBtn.offsetWidth;
+      gonderBtn.classList.add("gonderildi");
+      gonderMetin.textContent = "WhatsApp'a Aktarıldı!";
+      setTimeout(() => {
+        gonderBtn.classList.remove("gonderildi");
+        gonderMetin.textContent = "WhatsApp ile Gönder";
+      }, 2200);
+    }
+
+    bildirimGoster("Mesajınız WhatsApp'a aktarılıyor...");
+    window.open(
+      `https://wa.me/${ISLETME.whatsapp}?text=${encodeURIComponent(tamMesaj)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   });
 }
 
-// 5) FOOTER YILINI OTOMATİK GÜNCELLEME
+// 7) FOOTER YILINI OTOMATİK GÜNCELLEME
 const yilAlani = document.querySelector("#yil");
 if (yilAlani) {
   yilAlani.textContent = String(new Date().getFullYear());
