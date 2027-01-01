@@ -163,6 +163,7 @@ if (mesajFormu) {
 
   mesajFormu.addEventListener("submit", (olay) => {
     olay.preventDefault();
+    if (gonderBtn && gonderBtn.classList.contains("gonderildi")) return;
 
     const musteriAd = adAlani ? adAlani.value.trim().slice(0, 80) : "";
     const musteriMesaj = mesajAlani ? mesajAlani.value.trim().slice(0, 800) : "";
